@@ -1,8 +1,41 @@
 # ScanJet 5200C Revival
 
-A .NET 10 scanning app for the HP ScanJet 5200C (USB `03F0:0401`) that talks to the scanner directly in HP's
-SCL (Scanner Control Language). No WIA/TWAIN driver is needed; the scanner's USB connection only has to be
-bound to Windows' own `usbscan.sys`, which the driver package in `driver/` does.
+Give your old **HP ScanJet 5200C** a second life on 64-bit Windows 10 and 11. HP stopped making drivers
+for it long ago; this free app talks to the scanner directly, so you need no HP software, VueScan or
+other driver.
+
+**[⬇ Download the latest version](https://github.com/Tsjakka/ScanJet-5200C-Revival/releases/latest)**
+(download the `ScanJet5200CRevival-…-win-x64.zip` file under *Assets*)
+
+## Getting started
+
+1. Extract the zip, open the `Driver` folder and double-click **Install driver.cmd**. Allow administrator
+   rights when Windows asks. You only do this once per PC.
+2. Connect the scanner and switch it on.
+3. Start **ScanJet5200CRevival.exe**. It needs no installation; you can put it anywhere.
+4. Click **Preview**, drag on the preview to choose an area, then click **Scan**.
+5. Save the result as PNG, JPEG, TIFF or BMP, or copy it to the clipboard.
+
+You can scan in color, grayscale, black & white or halftone, from 75 to 1200 dpi, with adjustable
+brightness and contrast.
+
+**Good to know**
+
+- The app isn't code-signed, so Windows may show *Windows protected your PC* the first time: click
+  **More info**, then **Run anyway**.
+- The first scan after switching the scanner on takes about 20 seconds while the lamp warms up.
+- If the scanner stops responding, switch it off and on again.
+- To remove the driver, double-click **Uninstall driver.cmd** in the same folder.
+
+Not affiliated with or endorsed by HP. Free and open source under the [MIT License](LICENSE).
+
+---
+
+## For developers
+
+A .NET 10 WinForms app that talks to the scanner (USB `03F0:0401`) in HP's SCL (Scanner Control Language).
+No WIA/TWAIN driver is needed; the scanner's USB connection only has to be bound to Windows' own
+`usbscan.sys`, which the driver package in `driver/` does.
 
 | Folder | What it is |
 |---|---|
@@ -11,7 +44,7 @@ bound to Windows' own `usbscan.sys`, which the driver package in `driver/` does.
 | `src/ScanJet.Cli` | `scanjet` diagnostic tool: `list`, `probe`, `reset`, `raw`, `scan` |
 | `driver` | INF-only driver package that binds the scanner to `usbscan.sys` |
 
-## Driver package
+### Driver package
 
 Double-click `driver\Install driver.cmd` (it asks for administrator rights), then connect the scanner.
 `Uninstall driver.cmd` removes it again.
@@ -32,7 +65,7 @@ dotnet run --project src/ScanJet.Cli -- scan -o page.png --mode color --dpi 300
 
 Every scan logs its SCL traffic to `%LOCALAPPDATA%\ScanJet5200C\scan.log`.
 
-## Hardware findings (verified on a real 5200C)
+### Hardware findings (verified on a real 5200C)
 
 - Model inquiry `ESC*s31E` answers `7190A`. Glass is 2550 × 3508 units of 1/300 in (8.5 × 11.69 in); 12–1600 dpi.
 - **Color scans must not reach the bottom of the glass.** A color window ending at the end of travel makes the
