@@ -1,0 +1,47 @@
+;
+; ScanJet5200C.inf
+;
+; Binds the HP ScanJet 5200C (USB VID_03F0 PID_0401) to Windows' inbox usbscan.sys driver,
+; so the ScanJet 5200C Revival app can talk to the scanner directly.
+;
+; This package contains no driver binaries: everything it installs comes from Windows
+; itself (sti.inf / usbscan.sys). Install it with install-driver.ps1.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Image
+ClassGUID   = {6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider    = %Provider%
+DriverVer   = 12/07/2026,1.0.1.0
+CatalogFile = ScanJet5200C.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%Mfg% = Models, NTamd64, NTarm64, NTx86
+
+[Models.NTamd64]
+%DeviceDesc% = ScanJet5200C.Install, USB\VID_03F0&PID_0401
+
+[Models.NTarm64]
+%DeviceDesc% = ScanJet5200C.Install, USB\VID_03F0&PID_0401
+
+[Models.NTx86]
+%DeviceDesc% = ScanJet5200C.Install, USB\VID_03F0&PID_0401
+
+[ScanJet5200C.Install]
+Include       = sti.inf
+Needs         = STI.USBSection
+SubClass      = StillImage
+DeviceType    = 1           ; scanner
+DeviceSubType = 0x1
+Capabilities  = 0x0         ; no WIA/STI events; the app drives the device itself
+
+[ScanJet5200C.Install.Services]
+Include = sti.inf
+Needs   = STI.USBSection.Services
+
+[Strings]
+Provider   = "ScanJet 5200C Revival (community)"
+Mfg        = "Hewlett-Packard"
+DeviceDesc = "HP ScanJet 5200C (USB)"

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScanJet.Core\ScanJet.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ScanJet5200CRevival</AssemblyName>
+    <AssemblyTitle>ScanJet 5200C Revival</AssemblyTitle>
+    <Description>Scanning app for the HP ScanJet 5200C. Not affiliated with HP.</Description>
+    <ApplicationIcon>ScanJet.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ScanJet.ico" LogicalName="ScanJet.ico" />
+  </ItemGroup>
+
+</Project>

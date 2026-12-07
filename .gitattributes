@@ -1,0 +1,4 @@
+# ScanJet5200C.cat contains a hash of the INF: keep the INF byte-for-byte as committed (no line-ending conversion).
+driver/ScanJet5200C.inf -text
+*.cat binary
+*.ico binary

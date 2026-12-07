@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScanJet.App/ScanJet.App.csproj" />
+    <Project Path="src/ScanJet.Cli/ScanJet.Cli.csproj" />
+    <Project Path="src/ScanJet.Core/ScanJet.Core.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,11 @@
+<Project>
+  <!-- Shared metadata for every project in the solution. -->
+  <PropertyGroup>
+    <Product>ScanJet 5200C Revival</Product>
+    <Company>The ScanJet 5200C Revival contributors</Company>
+    <Authors>The ScanJet 5200C Revival contributors</Authors>
+    <Copyright>Copyright (c) 2026 The ScanJet 5200C Revival contributors. MIT License.</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>
