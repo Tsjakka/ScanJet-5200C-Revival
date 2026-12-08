@@ -1,7 +1,7 @@
 # ScanJet 5200C Revival
 
 Give your old **HP ScanJet 5200C** a second life on 64-bit Windows 10 and 11. HP stopped making drivers
-for it long ago; this free app talks to the scanner directly, so you need no HP software, VueScan or
+for it long ago; this free app talks to the scanner directly, so you need no HP software or
 other driver.
 
 **[⬇ Download the latest version](https://github.com/Tsjakka/ScanJet-5200C-Revival/releases/latest)**
